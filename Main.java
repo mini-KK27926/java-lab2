@@ -1,12 +1,13 @@
 package lab2;
 
+import java.util.InputMismatchException;
 import java.util.Random;
 import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
-        int choice;
+        int choice = -1;
         do {
             System.out.println("\n=== Главное меню ===");
             System.out.println("1. Задача 1");
@@ -17,21 +18,27 @@ public class Main {
             System.out.println("0. Выход");
             System.out.print("Выберите задачу: ");
 
-            choice = scanner.nextInt();
-            scanner.nextLine();
+            try {
+                choice = scanner.nextInt();
+                scanner.nextLine();
+            } catch (InputMismatchException e) {
+                System.out.println("Ошибка. Необходимо ввести номер задачи (целое число)" );
+                scanner.nextLine();
+                continue;
+            }
 
             switch (choice) {
                 case 1:
                     firstTask(scanner);
                     break;
                 case 2:
-                    secondTask(scanner);
+                    secondTask();
                     break;
                 case 3:
-                    thirdTask(scanner);
+                    thirdTask();
                     break;
                 case 4:
-                    forthTask(scanner);
+                    forthTask();
                     break;
                 case 5:
                     fifthTask();
@@ -48,7 +55,7 @@ public class Main {
     }
 
     private static void firstTask(Scanner scanner) {
-            int choice;
+            int choice = -1;
             do {
                 System.out.println("\n=== Задача 1 ===");
                 System.out.println("3.Имена");
@@ -56,8 +63,14 @@ public class Main {
                 System.out.println("0. Назад в главное меню");
                 System.out.print("Выберите задачу: ");
 
-                choice = scanner.nextInt();
-                scanner.nextLine();
+                try {
+                    choice = scanner.nextInt();
+                    scanner.nextLine();
+                } catch (InputMismatchException e) {
+                    System.out.println("Ошибка. Необходимо ввести номер задачи (целое число)" );
+                    scanner.nextLine();
+                    continue;
+                }
 
                 switch (choice) {
                     case 3:
@@ -92,7 +105,7 @@ public class Main {
         }
 
 
-    private static void secondTask(Scanner scanner) {
+    private static void secondTask() {
         System.out.println("\n=== Задача 2 ===");
         Department department = new Department("IT");
         Employee employee = new Employee("Козлов", department);
@@ -105,7 +118,7 @@ public class Main {
         department.printOfEmployees();
     }
 
-    private static void thirdTask(Scanner scanner) {
+    private static void thirdTask() {
         System.out.println("\n=== Задача 3 ===");
         Department department = new Department("IT");
         Employee employee = new Employee("Козлов", department);
@@ -127,7 +140,7 @@ public class Main {
         randomEmployee.printColleagues();
     }
 
-    private static void forthTask(Scanner scanner) {
+    private static void forthTask() {
         System.out.println("\n=== Задача 4 ===");
         Name cleopatraName = new Name("Клеопатра");
         Name pushkinName = new Name("Пушкин", "Александр", "Сергеевич");
@@ -146,9 +159,12 @@ public class Main {
     }
     private static void fifthTask(){
         Gun gun = new Gun(3);
+        System.out.println(gun);
         for (int i = 0; i < 5; i++) {
             gun.shoot();
         }
     }
 }
+
+
 
