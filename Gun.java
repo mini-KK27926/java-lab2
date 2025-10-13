@@ -33,4 +33,8 @@ public class Gun {
             System.out.println("Клац!");
         }
     }
+    public String toString() {
+        return "Количество пуль в пистолете: " + getBullets();
+    }
 }
+
