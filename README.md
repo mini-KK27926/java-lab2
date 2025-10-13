@@ -226,6 +226,53 @@ System.out.println(cleopatra);
 System.out.println(pushkin);
 System.out.println(mayakovsky);
 ```
+## Задача 1.2 — Человек
+#### Условие задачи
+Человек.
+Создайте сущность Человек, которая описывается:
+- Имя: строка
+- Рост: целое число
+Может возвращать текстовое представление вида “Name, рост: height”, где Name и height это
+переменная с именем и ростом.
+Необходимо создать и вывести на экран следующих людей:
+- Человек с именем “Клеопатра” и ростом 152
+- Человек с именем “Пушкин ” и ростом 167
+- Человек с именем “Владимир ” и ростом 189
+
+#### Решение
+
+### Задача реализована в классе Person
+```java
+public class Person {
+    private String Name;
+    private int height;
+    public Person(String Name, int height){
+        this.Name = Name;
+        this.height = height;
+    }
+
+    public void setName(String name) {
+        Name = name;
+    }
+
+    public String getName() {
+        return Name;
+    }
+
+    public void setHeight(int height) {
+        this.height = height;
+    }
+
+    public int getHeight() {
+        return height;
+    }
+
+    @Override
+    public String toString() {
+        return "Человек с именем " + getName() + " и ростом " + getHeight();
+    }
+}
+```
 ## Задача 2 — Сотрудники и отделы
 
 #### Условие задачи
@@ -241,13 +288,6 @@ System.out.println(mayakovsky);
 2. Сделать Козлова начальником IT отдела.
 3. Вывести на экран текстовое представление всех трех Сотрудников (у всех троих должен
 оказаться один и тот же отдел и начальник).
-
-**Задачи для выполнения:**
-
-1. Создать сотрудников **Петрова**, **Козлова**, **Сидорова**, работающих в отделе IT.  
-2. Сделать **Козлова** начальником IT отдела.  
-3. Вывести на экран текстовое представление всех трёх сотрудников.
-
 ---
 #### Решение
 
