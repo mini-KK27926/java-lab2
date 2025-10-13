@@ -73,9 +73,6 @@ Scanner scanner = new Scanner(System.in);
         scanner.close();
     }
 ```
-
----
-
 ## Задачи и условия
 ### Задача 1 — Имена и Человек
 **Содержит две подзадачи:**
@@ -125,6 +122,7 @@ int choice = -1;
 
 ```
 ### Задача 1.3 — Имена
+#### Условие задачи
 Создайте сущность Имя, которая описывается тремя параметрами: Фамилия, Личное имя,
 Отчество. Имя может быть приведено к строковому виду, включающему традиционное
 представление всех трех параметров: Фамилия Имя Отчество (например “Иванов Иван
@@ -199,7 +197,7 @@ class Name{
     }
 }
 ```
--В классе main создаются три объекта класса Name
+**В main создаются три объекта класса Name**
 - Задаются значения полей
 - В зависимости от количества полей, значения передаются в соответствующие конструторы в классе Name
 - Для каждого объекта печатаем его строковое представление
@@ -215,4 +213,163 @@ mayakovsky.stringForFirstTask();
 System.out.println(cleopatra);
 System.out.println(pushkin);
 System.out.println(mayakovsky);
+```
+## Задача 2 — Сотрудники и отделы
+
+#### Условие задачи
+
+Создайте сущности **Сотрудник** (`Employee`) и **Отдел** (`Department`):  
+
+- Каждый сотрудник имеет:
+  - имя (`String`)  
+  - отдел, в котором он работает (`Department`)  
+
+- Каждый отдел имеет:
+  - название (`String`)  
+  - список сотрудников (`List<Employee>`)  
+  - начальника (`Employee`), который также является сотрудником этого отдела  
+
+- Текстовое представление сотрудника (`toString()`):
+  - Если сотрудник — начальник отдела:  
+    ```
+    Имя начальник отдела Название
+    ```
+  - Если сотрудник обычный:  
+    ```
+    Имя работает в отделе Название, начальник отдела Имя
+    ```
+
+**Задачи для выполнения:**
+
+1. Создать сотрудников **Петрова**, **Козлова**, **Сидорова**, работающих в отделе IT.  
+2. Сделать **Козлова** начальником IT отдела.  
+3. Вывести на экран текстовое представление всех трёх сотрудников.
+
+---
+### Задача реализована в классах Employee и Department
+#### Класс Employee
+**В классе содержатся два поля:**
+- employeeName —  имя сотрудника
+- department — название отдела
+```java
+public class Employee {
+    private String employeeName;
+    private Department department;
+
+    public Employee(String employeeName, Department department) {
+        this.employeeName = employeeName;
+        this.department = department;
+    }
+
+    public String getEmployeeName() {
+        return employeeName;
+    }
+
+    public void setEmployeeName(String employeeName) {
+        this.employeeName = employeeName;
+    }
+
+    public Department getDepartment() {
+        return department;
+    }
+
+    public void printColleagues() {
+        System.out.println("Сотрудники отдела " + department.getDepartmentName() + ":");
+        for (Employee e : department.getEmployeesInDepartment()) {
+            if (!e.equals(this)) {
+                System.out.println(" - " + e.getEmployeeName());
+            }
+        }
+    }
+
+    @Override
+    public String toString() {
+        if (this.equals(department.getBossOfDepartment())) {
+            return employeeName + " начальник отдела " + department.getDepartmentName();
+        } else {
+            return employeeName + " работает в отделе " + department.getDepartmentName() + ", начальник отдела " + department.getBossOfDepartment().getEmployeeName();
+        }
+    }
+}
+```
+#### Класс Department
+**В классе содержатся два поля:**
+- departmentName — название отдела
+- employeesInDepartment — список сотрудников отдела
+- bossOfDepartment — начальник отдела
+```java
+import java.util.ArrayList;
+import java.util.List;
+
+public class Department {
+    private String departmentName;
+    private List<Employee> employeesInDepartment = new ArrayList<>();
+    private Employee bossOfDepartment;
+
+    public Department(String departmentName) {
+        this.departmentName = departmentName;
+    }
+
+    public String getDepartmentName() {
+        return departmentName;
+    }
+
+    public void setDepartmentName(String departmentName) {
+        this.departmentName = departmentName;
+    }
+
+    public List<Employee> getEmployeesInDepartment() {
+        return employeesInDepartment;
+    }
+
+    public void setEmployeesInDepartment(List<Employee> employeesInDepartment) {
+        this.employeesInDepartment = employeesInDepartment;
+    }
+
+    public Employee getBossOfDepartment() {
+        return bossOfDepartment;
+    }
+
+    public void setBossOfDepartment(Employee bossOfDepartment) {
+        this.bossOfDepartment = bossOfDepartment;
+    }
+
+    public void addEmployeeToDepartment(Employee employee) {
+        if (employee != null) {
+            employeesInDepartment.add(employee);
+        }
+    }
+
+    public void printOfEmployees() {
+        for (Employee e : employeesInDepartment) {
+            System.out.println(e);
+        }
+    }
+
+    @Override
+    public String toString() {
+        return "Все сотрудники отдела " + departmentName + " : " + employeesInDepartment;
+    }
+}
+```
+**В main создается:**
+- объект класса Department 
+- объекты класса Employee
+**Далее: задаются значения полей классов**
+- в список добавляются все сотрудники отдела
+- назначается начальник отдела
+**Печатаем текстовое представление всех сотрудников на экран**
+```java
+private static void secondTask() {
+        System.out.println("\n=== Задача 2 ===");
+        Department department = new Department("IT");
+        Employee employee = new Employee("Козлов", department);
+        Employee employee2 = new Employee("Иванов", department);
+        Employee employee3 = new Employee("Петров", department);
+        department.addEmployeeToDepartment(employee);
+        department.addEmployeeToDepartment(employee2);
+        department.addEmployeeToDepartment(employee3);
+        department.setBossOfDepartment(employee);
+        department.printOfEmployees();
+    }
 ```
