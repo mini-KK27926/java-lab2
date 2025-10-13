@@ -84,8 +84,7 @@ Scanner scanner = new Scanner(System.in);
 --------------------------------------------------------------------------------
 ### Меню подзадач
 - Реализовано в методе `firstTask(scanner)`.  
-- Пользователь выбирает подзадачу через оператор `switch-case`.  
-- Если введено некорректное значение, выводится сообщение об ошибке.
+- Пользователь выбирает подзадачу через оператор `switch-case`
 ```java
 int choice = -1;
             do {
@@ -95,7 +94,7 @@ int choice = -1;
                 System.out.println("0. Назад в главное меню");
                 System.out.print("Выберите задачу: ");
 ```
-- При вводе некорректного значения получаем ошибку InputMismatchException (ошибка ввода) и сообщаем пользователю об ошибке
+Если введено некорректное значение, выводится сообщение об ошибке
 ```java
             try {
                 choice = scanner.nextInt();
@@ -106,31 +105,14 @@ int choice = -1;
                 continue;
             }
 ```
-- При корректном вводе переменнтой выбора:
+При корректном вводе переменнтой выбора:
 - С помощью оператора switch-case выбираем блок кода, который будет выполнен
 ```java
                 switch (choice) {
                     case 3:
-                        Name cleopatra = new Name("Клеопатра");
-                        Name pushkin = new Name("Пушкин", "Александр", "Сергеевич");
-                        Name mayakovsky = new Name("Маяковский", "Владимир");
-
-                        cleopatra.stringForFirstTask();
-                        pushkin.stringForFirstTask();
-                        mayakovsky.stringForFirstTask();
-
-                        System.out.println(cleopatra);
-                        System.out.println(pushkin);
-                        System.out.println(mayakovsky);
-                        break;
+                        // Код для задачи 1.3
                     case 2:
-                        Person cleopatraPerson = new Person("Клеопатра", 152);
-                        Person pushkinPerson = new Person("Пушкин", 167);
-                        Person vladimirPerson = new Person("Владимир", 189);
-
-                        System.out.println(cleopatraPerson);
-                        System.out.println(pushkinPerson);
-                        System.out.println(vladimirPerson);
+                        // Код для задачи 1.2
                         break;
                     case 0:
                         System.out.println("Возврат в главное меню");
@@ -154,7 +136,7 @@ int choice = -1;
 - Пушкин Александр Сергеевич  
 - Маяковский Владимир  
 
-**Задача реализована в классе Name**
+#### Задача реализована в классе Name 
 - В кассе Name содержится три поля: surname, firstName, patronymic
 - Поля описывают фамилию, имя и отчество соответственно
 - Каждое из полей типа String и имеет модификатор доступа private
@@ -166,22 +148,31 @@ class Name{
     private String firstName;
     private String patronymic;
 ```
-- В классе созданы три конструктора :
-- Конструтор с параметрами
+#### Конструкторы класса `Name`
+
+В классе реализованы **три конструктора** для удобной инициализации объектов:
+
+1. **Конструктор с тремя параметрами** — для указания фамилии, имени и отчества:
 ```java
     public Name(String lastName, String firstName, String patronymic) {
         this.surname = lastName;
         this.firstName = firstName;
         this.patronymic = patronymic;
     }
-
+```
+2. **Конструктор с двумя параметрами** — для указания фамилии и имени (отчество будет null)
+```java
     public Name(String lastName, String firstName) {
         this(lastName, firstName, null);
     }
-
+```
+3. **Конструктор с с одним параметром** — для указания только имени (фамилия и отчество будут null)
+```java
     public Name(String firstName) {
         this(null, firstName, null);
     }
+```
+**Формирую строчку при помощи StringBuilder в формате "Фамилия Имя Отчество"**
 ```java
     StringBuilder sb = new StringBuilder();
     public void stringForFirstTask(){
@@ -199,21 +190,9 @@ class Name{
             sb.append(patronymic);
         }
     }
-    public void stringForForthTask() {
-        if (firstName != null && !firstName.isEmpty()) {
-            sb.append(firstName);
-        }
-
-        if (patronymic != null && !patronymic.isEmpty()) {
-            if (!sb.isEmpty()) sb.append(" ");
-            sb.append(patronymic);
-        }
-        if (surname != null && !surname.isEmpty()) {
-            if (!sb.isEmpty()) sb.append(" ");
-            sb.append(surname);
-        }
-    }
-
+```
+**Возвращаю представление объекта StringBilder в виде строки**
+```java
     @Override
     public String toString() {
         return sb.toString();
