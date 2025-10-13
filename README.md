@@ -4,8 +4,7 @@
 
 ## Оглавление
 1. [Главное меню](#главное-меню)
-2. [Задачи и условия](#задачи-и-условия)
-3. [Задача 1 — Имена и Человек](#задача-1-имена-и-человек)
+2. [Задача 1 — Имена и Человек](#задача-1-имена-и-человек)
     - [Задача 1.3 — Имена](#задача-13-имена)
     - [Задача 1.2 — Человек](#задача-12-человек)
 4. [Задача 2 — Сотрудники и отделы](#задача-2-сотрудники-и-отделы)
@@ -73,8 +72,7 @@ Scanner scanner = new Scanner(System.in);
         scanner.close();
     }
 ```
-## Задачи и условия
---------------------------------------------------------------------------------
+
 ## Задача 1 — Имена и Человек
 **Содержит две подзадачи:**
 - 1.3 — Имена  
@@ -255,33 +253,19 @@ System.out.println(mayakovsky);
 public class Employee {
     private String employeeName;
     private Department department;
-
-    public Employee(String employeeName, Department department) {
+```
+**В классе реализованы:**
+- Конструктор с параметрами
+- Геттеры и сеттеры для приватных полей
+```java
+public Employee(String employeeName, Department department) {
         this.employeeName = employeeName;
         this.department = department;
     }
+```
+- Метод toString для строкового представления объекта
 
-    public String getEmployeeName() {
-        return employeeName;
-    }
-
-    public void setEmployeeName(String employeeName) {
-        this.employeeName = employeeName;
-    }
-
-    public Department getDepartment() {
-        return department;
-    }
-
-    public void printColleagues() {
-        System.out.println("Сотрудники отдела " + department.getDepartmentName() + ":");
-        for (Employee e : department.getEmployeesInDepartment()) {
-            if (!e.equals(this)) {
-                System.out.println(" - " + e.getEmployeeName());
-            }
-        }
-    }
-
+```java
     @Override
     public String toString() {
         if (this.equals(department.getBossOfDepartment())) {
@@ -290,62 +274,44 @@ public class Employee {
             return employeeName + " работает в отделе " + department.getDepartmentName() + ", начальник отдела " + department.getBossOfDepartment().getEmployeeName();
         }
     }
-}
 ```
 #### Класс Department
-**В классе содержатся два поля:**
+**В классе содержатся три поля:**
 - departmentName — название отдела
 - employeesInDepartment — список сотрудников отдела
 - bossOfDepartment — начальник отдела
 ```java
-import java.util.ArrayList;
-import java.util.List;
-
 public class Department {
     private String departmentName;
     private List<Employee> employeesInDepartment = new ArrayList<>();
     private Employee bossOfDepartment;
-
-    public Department(String departmentName) {
+```
+**В классе реализованы:**
+- Конструктор с параметрами
+- Геттеры и сеттеры для приватных полей 
+```java
+public Department(String departmentName) {
         this.departmentName = departmentName;
     }
-
-    public String getDepartmentName() {
-        return departmentName;
-    }
-
-    public void setDepartmentName(String departmentName) {
-        this.departmentName = departmentName;
-    }
-
-    public List<Employee> getEmployeesInDepartment() {
-        return employeesInDepartment;
-    }
-
-    public void setEmployeesInDepartment(List<Employee> employeesInDepartment) {
-        this.employeesInDepartment = employeesInDepartment;
-    }
-
-    public Employee getBossOfDepartment() {
-        return bossOfDepartment;
-    }
-
-    public void setBossOfDepartment(Employee bossOfDepartment) {
-        this.bossOfDepartment = bossOfDepartment;
-    }
-
+```
+- Метод для добавления сотрудников в список сотрудников отдела
+```java
     public void addEmployeeToDepartment(Employee employee) {
         if (employee != null) {
             employeesInDepartment.add(employee);
         }
     }
-
+```
+- Метод для печати на экран сотрудников
+```java
     public void printOfEmployees() {
         for (Employee e : employeesInDepartment) {
             System.out.println(e);
         }
     }
-
+```
+- Метод toString для строкового представления объекта
+```java
     @Override
     public String toString() {
         return "Все сотрудники отдела " + departmentName + " : " + employeesInDepartment;
