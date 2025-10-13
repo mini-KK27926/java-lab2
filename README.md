@@ -318,7 +318,7 @@ public Department(String departmentName) {
     }
 }
 ```
-**В main создается:**
+**В main:в методе secondTask() создается:**
 - объект класса Department 
 - объекты класса Employee
 **Далее: задаются значения полей классов**
@@ -326,8 +326,6 @@ public Department(String departmentName) {
 - назначается начальник отдела
 **Печатаем текстовое представление всех сотрудников на экран**
 ```java
-private static void secondTask() {
-        System.out.println("\n=== Задача 2 ===");
         Department department = new Department("IT");
         Employee employee = new Employee("Козлов", department);
         Employee employee2 = new Employee("Иванов", department);
@@ -337,5 +335,51 @@ private static void secondTask() {
         department.addEmployeeToDepartment(employee3);
         department.setBossOfDepartment(employee);
         department.printOfEmployees();
+    }
+```
+## Задача 3 — Сотрудники и отделы
+#### Условие задачи
+Измените решение, полученное в задаче 2.4 таким образом, чтобы имея ссылку на сотрудника,
+можно было бы узнать список всех сотрудников этого отдела
+**Для улучшения задачи:**
+-Добавляю в класс Employee метод printColleagues()
+-Метод печатает на экран всех коллег конкретного сотрудника
+```java
+public void printColleagues() {
+        System.out.println("Сотрудники отдела " + department.getDepartmentName() + ":");
+        for (Employee e : department.getEmployeesInDepartment()) {
+            if (!e.equals(this)) {
+                System.out.println(" - " + e.getEmployeeName());
+            }
+        }
+```
+**В классе main:в методе thirdTask()**
+- Повторяется логика по созданию объектов из задачи 2
+- По условию, мы имеем ссылку на сотрудника
+- Выбираю при помощи random произвольного сотрудника
+- По ссылке на выбранного сотрудника получаю доступ:
+    - К отделу, в котором работает сотрудник
+    - К списку всех сотрудников этого отдела через ссылку на отдел
+```java
+private static void thirdTask() {
+        System.out.println("\n=== Задача 3 ===");
+        Department department = new Department("IT");
+        Employee employee = new Employee("Козлов", department);
+        Employee employee2 = new Employee("Иванов", department);
+        Employee employee3 = new Employee("Петров", department);
+        department.addEmployeeToDepartment(employee);
+        department.addEmployeeToDepartment(employee2);
+        department.addEmployeeToDepartment(employee3);
+        department.setBossOfDepartment(employee);
+
+        System.out.println("Сотрудники IT отдела:");
+        department.printOfEmployees();
+        Random random = new Random();
+        int randomIndex = random.nextInt(department.getEmployeesInDepartment().size());
+        Employee randomEmployee = department.getEmployeesInDepartment().get(randomIndex);
+
+        System.out.println("\nМы имеем ссылку на сотрудника по фамилии " + randomEmployee.getEmployeeName());
+        System.out.println("Коллеги " + randomEmployee.getEmployeeName() + "а :");
+        randomEmployee.printColleagues();
     }
 ```
